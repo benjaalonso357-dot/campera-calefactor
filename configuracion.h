@@ -1,0 +1,43 @@
+#pragma once
+
+// ============================================================
+// CONFIGURACION DE HARDWARE Y CONSTANTES
+// ============================================================
+
+// ----- ZONAS -----
+#define NUM_ZONAS 4
+
+// ----- SALIDAS A LOS MOSFET (CALEFACTORES) -----
+#define brder 8      // BRAZO DERECHO
+#define brizq 20     // BRAZO IZQUIERDO (ANTES ESTABA EN EL 9, YA NO SE USA EL GPIO9)
+#define pecho 10     // PECHO
+#define espalda 21   // ESPALDA
+
+// ----- ENTRADAS DE LOS SENSORES LM35 (GPIO2 DANADO: NO USAR, NO CONECTAR NADA) -----
+#define SENS_BRDER 0     // SENSOR BRAZO DERECHO
+#define SENS_BRIZQ 1     // SENSOR BRAZO IZQUIERDO
+#define SENS_PECHO 3     // SENSOR PECHO (PASO DEL GPIO2 DANADO AL GPIO3)
+#define SENS_ESPALDA 4   // SENSOR ESPALDA
+
+// ----- BOTONES (YA SIN LAS RESISTENCIAS EXTERNAS DE 1k: USAN LAS INTERNAS DEL ESP32) -----
+#define s1 5   // ON/OFF (MANTENER 1 SEGUNDO = APAGAR)
+#define s2 6   // TEMPERATURA FIJA 1
+#define s3 7   // TEMPERATURA FIJA 2
+
+#define PRESIONADO HIGH                              // CADA BOTON CONECTA SU PIN A 3.3 V: AL PRESIONAR LEE HIGH
+#define MODO_BOTON INPUT_PULLDOWN                    // RESISTENCIA INTERNA A GND
+#define NIVEL_DESPERTAR ESP_GPIO_WAKEUP_GPIO_HIGH    // EL ON/OFF DESPIERTA AL ESP32 CON NIVEL HIGH
+
+// ----- LIMITES Y TEMPERATURAS FIJAS -----
+#define TEMPMIN 20          // TEMPERATURA MINIMA QUE SE PUEDE PEDIR
+#define TEMPMAX 50          // TEMPERATURA MAXIMA QUE SE PUEDE PEDIR
+#define TEMP_BOTON2 39      // TEMPERATURA FIJA DEL BOTON 2
+#define TEMP_BOTON3 45      // TEMPERATURA FIJA DEL BOTON 3
+
+// ----- BLUETOOTH -----
+#define NOMBRE_BLE          "ESP32_Temp"
+#define SERVICE_UUID        "4fafc201-1fb5-459e-8fcc-c5c9c331914b"
+#define CHARACTERISTIC_UUID "beb5483e-36e1-4688-b7f5-ea07361b26a8"
+
+// ----- MEMORIA -----
+#define TAMANO_EEPROM 32

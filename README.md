@@ -24,9 +24,26 @@ Por Bluetooth (BLE, nombre `ESP32_Temp`) o por el monitor serie:
 
 Las temperaturas deseadas se guardan en EEPROM.
 
-## Archivos
+## Estructura del código
 
-- `campera-calefactor.ino` — firmware del ESP32 (Arduino IDE).
+El firmware está dividido en módulos (el IDE de Arduino compila todos los `.cpp`
+que están en la misma carpeta del `.ino`):
+
+| Archivo | Responsabilidad |
+|---------|-----------------|
+| `campera-calefactor.ino` | Solo `setup()` y `loop()`: arranque y orquestación. |
+| `configuracion.h` | Pines, límites, UUIDs, nombre BLE y constantes. |
+| `estado.h` / `estado.cpp` | Estado compartido (`medida[]`, `deseada[]`, `celularConectado`) y helpers. |
+| `sensores.h` / `sensores.cpp` | Lectura y promedio de los 4 LM35. |
+| `calefactores.h` / `calefactores.cpp` | Lógica de encendido y control de los MOSFET. |
+| `botones.h` / `botones.cpp` | Lectura de los 3 botones y antirrebote. |
+| `comandos.h` / `comandos.cpp` | Comandos (`?`, `S1=30`), monitor serie y estado por consola. |
+| `bluetooth.h` / `bluetooth.cpp` | Servidor BLE, notificaciones y recepción de comandos. |
+| `memoria.h` / `memoria.cpp` | Carga y guardado de temperaturas en EEPROM. |
+| `energia.h` / `energia.cpp` | Sueño profundo y liberación de pines al despertar. |
+
+> El archivo original de una sola pieza queda como respaldo en
+> `C:\Users\Estudiante\ESP32_Temp\ESP32_Temp.ino`.
 
 ## Placa
 
