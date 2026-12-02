@@ -1,0 +1,15 @@
+# Arduino / compilación
+build/
+*.bin
+*.elf
+*.map
+
+# Arduino IDE
+.vscode/
+.idea/
+*.bak
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
