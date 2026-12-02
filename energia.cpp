@@ -35,7 +35,7 @@ void dormir() {
     delay(10);
   }
 
-  esp_deep_sleep_enable_gpio_wakeup(1ULL << s1, NIVEL_DESPERTAR);
+  esp_sleep_enable_ext1_wakeup_io(1ULL << s1, NIVEL_DESPERTAR);   // EXT1: solo pines RTC (en S3, GPIO5 lo es)
   Serial.flush();
   esp_deep_sleep_start();
 }

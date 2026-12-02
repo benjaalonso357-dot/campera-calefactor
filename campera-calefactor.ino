@@ -14,7 +14,8 @@
 
 void setup() {
   Serial.begin(115200);
-  Serial.setTxTimeoutMs(0);   // NO ESPERAR SI NO HAY PC CONECTADA
+  // NOTA: en el core 4.x ya no existe Serial.setTxTimeoutMs(0). Serial.begin()
+  // del ESP32 no se queda esperando a la PC, asi que no hace falta.
 
   liberarPinesDeSueno();      // SI VIENE DE SUENO PROFUNDO, SUELTA LOS PINES
 
